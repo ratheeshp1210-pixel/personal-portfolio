@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <title>Daily To-Do List – Ratheesh</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="../index.html">Ratheesh</a>
+    <nav aria-label="Main"><ul><li><a href="../index.html#projects">← All projects</a></li></ul></nav>
+  </header>
+  <main>
+    <section class="tool" aria-labelledby="t">
+      <h1 id="t" class="tool-title"><span class="marker">Daily To-Do List</span></h1>
+      <p>Write down what you need to do today. Your list is saved in this browser, so it is still here when you come back.</p>
+      <div class="form">
+        <label for="task">New task</label>
+        <input id="task" type="text" placeholder="Buy vegetables">
+        <button class="btn" id="add" type="button">Add task</button>
+      </div>
+      <ul class="tasks" id="list"></ul>
+      <p class="result" id="empty">No tasks yet. Add your first one above.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><p>Made by Ratheesh, 2026.</p></footer>
+  <script>
+    var tasks = [];
+    try { tasks = JSON.parse(localStorage.getItem('tasks')) || []; } catch (e) { tasks = []; }
+    var list = document.getElementById('list');
+    var empty = document.getElementById('empty');
+    function save() { try { localStorage.setItem('tasks', JSON.stringify(tasks)); } catch (e) {} }
+    function render() {
+      list.innerHTML = '';
+      empty.hidden = tasks.length > 0;
+      tasks.forEach(function (t, i) {
+        var li = document.createElement('li');
+        var label = document.createElement('label');
+        var box = document.createElement('input');
+        box.type = 'checkbox';
+        box.checked = t.done;
+        box.addEventListener('change', function () { t.done = box.checked; save(); render(); });
+        var span = document.createElement('span');
+        span.textContent = t.text;
+        if (t.done) span.className = 'done';
+        label.appendChild(box);
+        label.appendChild(span);
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.textContent = 'Delete';
+        del.setAttribute('aria-label', 'Delete task: ' + t.text);
+        del.addEventListener('click', function () { tasks.splice(i, 1); save(); render(); });
+        li.appendChild(label);
+        li.appendChild(del);
+        list.appendChild(li);
+      });
+    }
+    function add() {
+      var input = document.getElementById('task');
+      var text = input.value.trim();
+      if (!text) return;
+      tasks.push({ text: text, done: false });
+      input.value = '';
+      save();
+      render();
+    }
+    document.getElementById('add').addEventListener('click', add);
+    document.getElementById('task').addEventListener('keydown', function (e) { if (e.key === 'Enter') add(); });
+    render();
+  </script>
+</body>
+</html>

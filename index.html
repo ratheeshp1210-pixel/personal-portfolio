@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratheesh</title>
+  <meta name="description" content="Ratheesh – learning front-end development in Chennai. Projects, skills and contact links.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top">Ratheesh</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="note">hello, I’m</p>
+        <h1 id="hero-title"><span class="marker">Ratheesh</span></h1>
+        <p class="lead">I’m learning front-end development in Chennai, one small website at a time. This page is my first proper one, and I wrote every line of it myself.</p>
+        <a class="btn" href="#projects">Look at my projects</a>
+      </div>
+      <img class="avatar" src="images/ratheesh.jpg" width="480" height="480" alt="Portrait of Ratheesh in a black blazer and white shirt">
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About me</h2>
+      <p>I got into web development because I wanted to build things people could open on their phones and use straight away. HTML and CSS came first, and now I’m getting comfortable with JavaScript.</p>
+      <p>When I’m not coding, you’ll find me gaming, and then wondering how the game was built. I’m looking for an internship or a junior role where I can learn from a team.</p>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">What I can do</h2>
+      <ul class="cards skills">
+        <li class="card"><h3>HTML5</h3><p>Proper headings, sections and links.</p></li>
+        <li class="card"><h3>CSS</h3><p>Flexbox, Grid and media queries.</p></li>
+        <li class="card"><h3>JavaScript</h3><p>Buttons, forms and small apps.</p></li>
+        <li class="card"><h3>Git and GitHub</h3><p>Saving my work and publishing it.</p></li>
+        <li class="card"><h3>Debugging</h3><p>Patiently finding the typo.</p></li>
+      </ul>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Things I’ve made</h2>
+      <div class="cards projects">
+        <article class="card note-card">
+          <h3>Bill Splitter</h3>
+          <p>Going out with friends? Enter the bill and a tip, and it tells everyone what to pay. Built with HTML, CSS and JavaScript.</p>
+          <a href="projects/bill-splitter.html">Try it</a>
+        </article>
+        <article class="card note-card">
+          <h3>Daily To-Do List</h3>
+          <p>A simple task list for the day. Tick things off, delete them, and it remembers your list. Works well on a phone.</p>
+          <a href="projects/todo.html">Try it</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Say hello</h2>
+      <p>Email is the quickest way to reach me. I usually reply within a day or two.</p>
+      <ul class="links">
+        <li><a href="mailto:ratheeshp1210@gmail.com">Email me</a></li>
+        <li><a href="https://github.com/" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made by Ratheesh, 2026.</p>
+  </footer>
+</body>
+</html>
